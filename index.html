@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eng Amer Karim — Shabaka | شبكة: صيد في بحر النجوم</title>
+<meta name="description" content="شبكة: ارمي الشبكة على بحر النجوم واسحبها — كل مرة تصطاد كلمة منوّرة. من Eng Amer Karim.">
+<style>
+  :root{--ink:#eaf2fb;--dim:#96a9bd;--line:rgba(160,200,235,.18);--accent:#8fd8e8;--gold:#ffe1a8;--bg:#04080f}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  header{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(4,8,15,.95),rgba(4,8,15,.62));border-bottom:1px solid var(--line)}
+  .bar{max-width:1080px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .brand{display:flex;flex-direction:column;line-height:1.15}
+  .brand b{font-size:15px}
+  .brand span{font-size:11.5px;color:var(--dim)}
+  nav{display:flex;flex-wrap:wrap;gap:6px}
+  nav button{background:transparent;border:1px solid var(--line);color:var(--dim);padding:7px 12px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer;transition:.18s}
+  nav button:hover{color:var(--ink);border-color:rgba(143,216,232,.5)}
+  nav button.on{color:#04141c;background:var(--accent);border-color:var(--accent);font-weight:700}
+  main{max-width:1080px;margin:0 auto;padding:0 14px 60px}
+  section{padding:26px 0 8px;scroll-margin-top:78px}
+  h1{font-size:clamp(23px,5.4vw,42px);margin:16px 0 6px;line-height:1.2}
+  h1 small{display:block;font-size:clamp(13px,3vw,17px);color:var(--dim);font-weight:400;margin-top:8px;line-height:1.7}
+  h2{font-size:clamp(17px,3.4vw,22px);margin:0 0 6px}
+  p{line-height:1.85;color:#cddceb;margin:8px 0}
+  .muted{color:var(--dim);font-size:13.5px}
+  .sea{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#02060c;touch-action:none;box-shadow:0 22px 60px -30px #000}
+  #sea canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+  #water{z-index:1}
+  #net{z-index:2;touch-action:none;cursor:grab}
+  .hud{position:absolute;z-index:4;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px}
+  .hud span{background:rgba(4,12,20,.76);border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#e2eff8}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button.act{font:inherit;font-size:13.5px;padding:10px 16px;border-radius:12px;cursor:pointer;background:rgba(143,216,232,.12);color:var(--ink);border:1px solid rgba(143,216,232,.42);transition:.16s}
+  button.act:hover{background:rgba(143,216,232,.22)}
+  button.act.ghost{background:transparent;border-color:var(--line);color:var(--dim)}
+  button.act.gold{background:rgba(255,225,168,.16);border-color:rgba(255,225,168,.5);color:#fff4dc}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:16px}
+  .card{background:rgba(10,20,32,.6);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .card h3{margin:0 0 6px;font-size:15px}
+  .card p{font-size:13.5px;margin:4px 0}
+  .log{margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;max-height:190px;overflow:auto}
+  .log div{border-right:2px solid rgba(143,216,232,.5);padding:4px 10px 4px 0;color:#d9e9f4}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 14px 40px;text-align:center;color:var(--dim);font-size:12.5px}
+  footer b{color:var(--ink)}
+  .toast{position:fixed;z-index:60;left:50%;bottom:24px;transform:translate(-50%,20px);background:rgba(6,16,26,.96);border:1px solid rgba(143,216,232,.45);color:#eef8ff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:520px){.bar{padding:10px 12px}nav button{padding:6px 10px;font-size:12px}.hud{left:8px;bottom:8px;font-size:11px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><b>Eng Amer Karim</b><span>شبكة · صيد في بحر النجوم</span></div>
+    <nav id="nav">
+      <button data-go="s-sea" class="on">البحر</button>
+      <button data-go="s-catch">اللي اتصاد</button>
+      <button data-go="s-sound">الصوت</button>
+      <button data-go="s-about">عن الموقع</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s-sea">
+    <h1>شبكة
+      <small>ارمي الشبكة على بحر النجوم، واسحبها. كل مرة تطلع حاجة منوّرة.</small>
+    </h1>
+    <div class="sea" id="sea">
+      <canvas id="water"></canvas>
+      <canvas id="net"></canvas>
+      <div class="hud">
+        <span id="hudState">الشبكة: في إيدك</span>
+        <span id="hudCatch">صادت: 0</span>
+        <span id="hudTries">رميات: 0</span>
+      </div>
+    </div>
+    <div class="tools">
+      <button class="act gold" id="btnThrow">ارمي الشبكة</button>
+      <button class="act" id="btnPull">اسحبها</button>
+      <button class="act ghost" id="btnReset">رجّعها</button>
+    </div>
+    <p class="muted">اسحب بإصبعك على سطح البحر ترمي الشبكة ناحية المكان اللي تسحبه. بعد شوية اسحبها تطلع اللي اتصاد.</p>
+  </section>
+
+  <section id="s-catch">
+    <h2>اللي اتصاد</h2>
+    <p>كل كلمة تصطادها بتتسجل هنا بالوقت. جرّب تصطاد الكل.</p>
+    <div class="log" id="catchLog"><div class="muted">لسه ما صادنا حاجة.</div></div>
+  </section>
+
+  <section id="s-sound">
+    <h2>الصوت</h2>
+    <p>صوت الميّة والشبكة متولّد في المتصفح، مفيش أي ملف صوت في الموقع.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>صوت البحر</h3>
+        <div class="tools">
+          <button class="act" id="btnSeaOn">شغّل البحر</button>
+          <button class="act ghost" id="btnSeaOff">اقفله</button>
+        </div>
+        <p class="muted" id="seaState">صوت البحر مقفول.</p>
+      </div>
+      <div class="card">
+        <h3>جرّب صوت الشبكة</h3>
+        <div class="tools"><button class="act gold" id="btnNetSound">صوت رمي</button></div>
+        <p class="muted" id="splashCount">عدد المرات: 0</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-about">
+    <h2>عن الموقع</h2>
+    <p>شبكة مشهد بحر مرسوم بالكود على canvas. الموج والنجوم والشبكة والكلمات كلهم محسوبين في المتصفح، والأصوات متولّدة بالكود، ومفيش صور ولا فيديو ولا أي شخص تاني في الموقع.</p>
+    <p>الموقع من تصميم وبرمجة <b>Eng Amer Karim</b>، وبيشتغل على الموبايل والكمبيوتر من غير تسجيل ولا بيانات بتتبعت لحد.</p>
+    <div class="grid">
+      <div class="card"><h3>حركة</h3><p class="muted">موج متحرك ونجوم بتلمع في الميّة.</p></div>
+      <div class="card"><h3>تفاعل</h3><p class="muted">ترمي الشبكة بإيدك وتسحبها.</p></div>
+      <div class="card"><h3>صوت</h3><p class="muted">ميّة وشبكة، كله متولّد في المتصفح.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <b>Eng Amer Karim</b> · شبكة · صيد في بحر النجوم
+  <div class="muted" style="margin-top:6px">مفيش صور ولا فيديو. كل حاجة مرسومة بالكود.</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var sea=document.getElementById('sea');
+var cW=document.getElementById('water'),cN=document.getElementById('net');
+var Wc=cW.getContext('2d'),Nc=cN.getContext('2d');
+var W=0,H=0,DPR=Math.min(window.devicePixelRatio||1,2);
+var t=0,netState='idle',netX=0.5,netY=0.55,netR=0.10,drag=false,dragFrom=null,dragTo=null;
+var catches=0,tries=0,words=[],starDrops=[],soundOn=false,splashes=0,caught={};
+var POOL=['نجمة','رسالة','حكاية','صدفة','كلمة','وعد','ضحكة','ريشة','خيط نور','همسة','موجة','قمر'];
+
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){el.classList.remove('on')},1800);}
+
+function resize(){
+  var r=sea.getBoundingClientRect();
+  var h=Math.max(300,Math.min(Math.round(window.innerHeight*0.56),540));
+  sea.style.height=h+'px';
+  W=Math.round(r.width)||sea.clientWidth; H=h;
+  [cW,cN].forEach(function(c){c.width=Math.round(W*DPR);c.height=Math.round(H*DPR);c.style.width=W+'px';c.style.height=H+'px';});
+  Wc.setTransform(DPR,0,0,DPR,0,0);Nc.setTransform(DPR,0,0,DPR,0,0);
+  build();
+}
+window.addEventListener('resize',function(){clearTimeout(resize._t);resize._t=setTimeout(resize,160);});
+
+function build(){
+  words.length=0;
+  for(var i=0;i<10;i++){
+    words.push({x:0.1+Math.random()*0.8,y:0.62+Math.random()*0.32,word:POOL[i%POOL.length],ph:Math.random()*6,got:false});
+  }
+  starDrops.length=0;
+  for(var s=0;s<26;s++)starDrops.push({x:Math.random(),y:0.55+Math.random()*0.4,ph:Math.random()*6,a:0.1+Math.random()*0.3});
+}
+
+function drawWater(){
+  var g=Wc.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#03060f');g.addColorStop(.5,'#061422');g.addColorStop(.55,'#0a2334');g.addColorStop(1,'#03121c');
+  Wc.fillStyle=g;Wc.fillRect(0,0,W,H);
+  // stars in the sky
+  for(var i=0;i<70;i++){
+    var sx=(i*97)%W, sy=(i*53)%Math.round(H*0.45);
+    Wc.fillStyle='rgba(226,240,255,'+(0.15+((i*7)%60)/140)+')';
+    Wc.fillRect(sx,sy,1.6,1.6);
+  }
+  // horizon glow
+  var hg=Wc.createLinearGradient(0,H*0.42,0,H*0.58);
+  hg.addColorStop(0,'rgba(120,190,220,0)');
+  hg.addColorStop(.5,'rgba(120,190,220,0.14)');
+  hg.addColorStop(1,'rgba(120,190,220,0)');
+  Wc.fillStyle=hg;Wc.fillRect(0,H*0.42,W,H*0.16);
+  // wave lines
+  Wc.strokeStyle='rgba(150,215,240,0.18)';Wc.lineWidth=1.2;
+  for(var w=0;w<16;w++){
+    var y=H*(0.58+w*0.027);
+    Wc.beginPath();
+    for(var x=0;x<=W;x+=14){
+      var yy=y+Math.sin((x/W)*6+t*1.2+w*0.5)*2.4;
+      if(x===0)Wc.moveTo(x,yy);else Wc.lineTo(x,yy);
+    }
+    Wc.stroke();
+  }
+  // star reflections
+  for(var s=0;s<starDrops.length;s++){
+    var sd=starDrops[s];
+    Wc.beginPath();
+    Wc.fillStyle='rgba(190,235,255,'+(sd.a*(0.6+0.4*Math.sin(t*2+sd.ph)))+')';
+    Wc.arc(sd.x*W,sd.y*H,1.4,0,6.284);Wc.fill();
+  }
+  // words glowing under water
+  for(var k=0;k<words.length;k++){
+    var wd=words[k];
+    if(wd.got)continue;
+    var a=0.25+0.2*Math.sin(t*1.6+wd.ph);
+    Wc.save();
+    Wc.fillStyle='rgba(255,236,190,'+a+')';
+    Wc.font='600 '+Math.max(10,Math.min(15,Math.round(W/50)))+'px "Segoe UI",Tahoma,sans-serif';
+    Wc.textAlign='center';
+    Wc.fillText(wd.word,wd.x*W,wd.y*H);
+    Wc.restore();
+  }
+  document.getElementById('hudCatch').textContent='صادت: '+catches;
+  document.getElementById('hudTries').textContent='رميات: '+tries;
+}
+
+function drawNet(){
+  Nc.clearRect(0,0,W,H);
+  if(dragFrom&&dragTo){
+    Nc.strokeStyle='rgba(143,216,232,0.6)';Nc.lineWidth=2;
+    Nc.setLineDash([6,6]);
+    Nc.beginPath();Nc.moveTo(dragFrom.x,dragFrom.y);Nc.lineTo(dragTo.x,dragTo.y);Nc.stroke();
+    Nc.setLineDash([]);
+  }
+  if(netState==='idle')return;
+  var cx=netX*W, cy=netY*H, rr=netR*W;
+  Nc.save();
+  Nc.strokeStyle='rgba(200,235,245,0.75)';Nc.lineWidth=1.6;
+  Nc.beginPath();Nc.arc(cx,cy,rr,0,6.284);Nc.stroke();
+  Nc.strokeStyle='rgba(200,235,245,0.35)';
+  for(var i=-3;i<=3;i++){
+    var off=(rr/3.5)*i;
+    var half=Math.sqrt(Math.max(0,rr*rr-off*off));
+    Nc.beginPath();Nc.moveTo(cx-half,cy+off);Nc.lineTo(cx+half,cy+off);Nc.stroke();
+    Nc.beginPath();Nc.moveTo(cx+off,cy-half);Nc.lineTo(cx+off,cy+half);Nc.stroke();
+  }
+  if(netState==='cast'){
+    Nc.beginPath();Nc.strokeStyle='rgba(220,240,250,0.5)';Nc.lineWidth=1.2;
+    Nc.moveTo(cx,0);Nc.lineTo(cx,cy-rr);Nc.stroke();
+  }
+  Nc.restore();
+}
+
+var AC=null,master=null,seaGain=null;
+function ensureAudio(){
+  if(AC)return true;
+  var Ctx=window.AudioContext||window.webkitAudioContext;
+  if(!Ctx)return false;
+  AC=new Ctx();master=AC.createGain();master.gain.value=0.8;master.connect(AC.destination);
+  var len=AC.sampleRate*2,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*0.4;
+  var src=AC.createBufferSource();src.buffer=b;src.loop=true;
+  var bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=520;bp.Q.value=0.5;
+  seaGain=AC.createGain();seaGain.gain.value=0;
+  src.connect(bp);bp.connect(seaGain);seaGain.connect(master);src.start();
+  var lfo=AC.createOscillator(),lg=AC.createGain();
+  lfo.frequency.value=0.14;lg.gain.value=0.05;
+  lfo.connect(lg);lg.connect(seaGain.gain);lfo.start();
+  return true;
+}
+function setSea(){
+  if(!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  seaGain.gain.cancelScheduledValues(AC.currentTime);
+  seaGain.gain.linearRampToValueAtTime(soundOn?0.2:0,AC.currentTime+0.7);
+}
+function splash(){
+  if(!soundOn||!ensureAudio())return;
+  if(AC.state==='suspended')AC.resume();
+  var now=AC.currentTime,len=Math.floor(AC.sampleRate*0.35);
+  var b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);
+  for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,1.6);
+  var n=AC.createBufferSource();n.buffer=b;
+  var hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;
+  var g=AC.createGain();g.gain.value=0.14;
+  n.connect(hp);hp.connect(g);g.connect(master);n.start(now);
+  splashes++;document.getElementById('splashCount').textContent='عدد المرات: '+splashes;
+}
+function doCast(auto){
+  if(auto){
+    var pool=words.filter(function(w){return !w.got;});
+    if(pool.length){
+      var pick=pool[Math.floor(Math.random()*pool.length)];
+      netX=pick.x+ (Math.random()-0.5)*0.02;
+      netY=pick.y+ (Math.random()-0.5)*0.02;
+    }
+  }
+  netState='cast';tries++;
+  document.getElementById('hudState').textContent='الشبكة: في الميّة';
+  splash();
+}
+function doPull(){
+  if(netState!=='cast'){toast('ارمي الشبكة الأول');return;}
+  netState='idle';
+  document.getElementById('hudState').textContent='الشبكة: في إيدك';
+  splash();
+  var got=null;
+  for(var i=0;i<words.length;i++){
+    var wd=words[i];
+    if(wd.got)continue;
+    var d=Math.hypot(wd.x-netX,wd.y-netY);
+    if(d<netR*1.1){wd.got=true;got=wd;break;}
+  }
+  if(got){
+    catches++;
+    logCatch(got.word);
+    toast('صادت: '+got.word);
+  }else{
+    toast('مفيش حاجة المرة دي');
+  }
+}
+function logCatch(word){
+  var log=document.getElementById('catchLog');
+  if(log.querySelector('.muted'))log.innerHTML='';
+  var d=document.createElement('div');
+  var n=new Date();
+  d.textContent=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2)+' — '+word;
+  log.insertBefore(d,log.firstChild);
+}
+document.getElementById('btnThrow').addEventListener('click',function(){doCast(true);});
+document.getElementById('btnPull').addEventListener('click',doPull);
+document.getElementById('btnReset').addEventListener('click',function(){
+  netState='idle';netX=0.5;netY=0.55;
+  document.getElementById('hudState').textContent='الشبكة: في إيدك';
+  toast('الشبكة رجعت');
+});
+document.getElementById('btnSeaOn').addEventListener('click',function(){
+  soundOn=true;setSea();document.getElementById('seaState').textContent='صوت البحر شغّال.';
+  toast('البحر بدأ');
+});
+document.getElementById('btnSeaOff').addEventListener('click',function(){
+  soundOn=false;
+  if(AC&&seaGain){seaGain.gain.cancelScheduledValues(AC.currentTime);seaGain.gain.linearRampToValueAtTime(0,AC.currentTime+0.4);}
+  document.getElementById('seaState').textContent='صوت البحر مقفول.';
+  toast('البحر وقف');
+});
+document.getElementById('btnNetSound').addEventListener('click',function(){soundOn=true;ensureAudio();splash();toast('صوت رمي');});
+
+function pxy(e){
+  var r=cN.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*(W/r.width),y:(e.clientY-r.top)*(H/r.height)};
+}
+cN.addEventListener('pointerdown',function(e){drag=true;dragFrom=pxy(e);dragTo=dragFrom;try{cN.setPointerCapture(e.pointerId);}catch(err){}e.preventDefault();});
+cN.addEventListener('pointermove',function(e){if(!drag)return;dragTo=pxy(e);e.preventDefault();});
+function up(){
+  if(!drag)return;
+  drag=false;
+  if(dragFrom&&dragTo){
+    var dx=dragTo.x-dragFrom.x, dy=dragTo.y-dragFrom.y;
+    if(Math.hypot(dx,dy)>40){
+      netX=Math.max(0.1,Math.min(0.9,dragTo.x/W));
+      netY=Math.max(0.5,Math.min(0.94,dragTo.y/H));
+      doCast();
+    }
+  }
+  dragFrom=dragTo=null;
+}
+cN.addEventListener('pointerup',up);cN.addEventListener('pointercancel',up);cN.addEventListener('pointerleave',up);
+
+var navBtns=[].slice.call(document.querySelectorAll('#nav button'));
+navBtns.forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-go'));
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    navBtns.forEach(function(x){x.classList.remove('on');});b.classList.add('on');
+  });
+});
+
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  t+=dt;
+  if(netState==='cast'){
+    netY+=Math.sin(t*3)*0.0004;
+  }
+  drawWater();
+  drawNet();
+  requestAnimationFrame(loop);
+}
+resize();
+setTimeout(function(){if(!W||!H)resize();requestAnimationFrame(loop);},30);
+window.__shabaka={state:function(){return {netState:netState,catches:catches,tries:tries,netX:+netX.toFixed(2),netY:+netY.toFixed(2)};},cast:doCast,pull:doPull,aim:function(x,y){netX=x;netY=y;}};
+})();
+</script>
+</body>
+</html>
